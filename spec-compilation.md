@@ -4,26 +4,22 @@
 
 ## CPU 2006
 
-- Run installation.
-- Create config file, using `config_clang14_cpu2006.cfg`. Change installation to appropriate llvm version.
+- Run installation using the command `bash install.sh`.
+- Create config file, using `config_clang14_cpu2006.cfg`. Change compilation parameters to appropriate llvm version.
 - Copy the config file to the `config` folder in the `cpu2006install` folder.
 - Source the install. `source shrc`
-- Run the commands
-  - `runspec --config config_clang16_cpu2006.cfg  --tune=base  --action=build --rebuild --define build_ncpus=1 int`
-  - `runspec --config config_clang16_cpu2006.cfg  --tune=base  --action=build --rebuild --define build_ncpus=1 fp`
-- Once the `.o` files are generated, run the scripts (`get_ll_spec.sh`) with appropriate changes to get these files together in the repo.
+- Run the command
+  - `runspec --config config_clang16_cpu2006.cfg  --tune=base  --action=build --rebuild --define build_ncpus=1 int fp`
+- Once the `.o` files are generated, run the script (`get_ll_spec.sh`) with appropriate changes to get these files together in the repo.
 
 ## CPU 2017
 
 - Run installation.
-- Create config file, using `config_clang14_cpu2017.cfg`. Change installation to appropriate llvm version.
+- Create config file, using `config_clang14_cpu2017.cfg`. Change compilation parameters to appropriate llvm version.
 - Copy the config file to the `config` folder in the `cpu2017install` folder.
 - Source the install. `source shrc`
-- Run the commands
-  - `runcpu --config config_clang16_cpu2017.cfg --tune=base --action=build --rebuild --define build_ncpus=1 intrate`
-  - `runcpu --config config_clang16_cpu2017.cfg --tune=base --action=build --rebuild --define build_ncpus=1 fprate`
-  - `runcpu --config config_clang16_cpu2017.cfg --tune=base --action=build --rebuild --define build_ncpus=1 intspeed`
-  - `runcpu --config config_clang16_cpu2017.cfg --tune=base --action=build --rebuild --define build_ncpus=1 fpspeed`
+- Run the command
+  - `runcpu --config config_clang16_cpu2017.cfg --tune=base --action=build --rebuild --define build_ncpus=1 intrate fprate intspeed fpspeed`
 
-- Once the `.o` files are generated, run the scripts (`get_ll_spec.sh`) with appropriate changes to get these files together in the repo.
+- Once the `.o` files are generated, run the script (`get_ll_spec.sh`) with appropriate changes to get these files together in the repo.
 - Once the ll, .o files are generated, collect them in an `ll_files.txt` file and proceed with generating the triplets.
