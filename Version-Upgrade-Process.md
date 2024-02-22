@@ -1,23 +1,58 @@
 Following guide details out the steps followed in the upgrade process for IR2Vec.
 
-1. IR2Vec binary compile
-2. Boost .c++ files compilation with the relevant LLVM version.
-3. CPU/SPEC .c++ files compilation with the relevant LLVM version.
-   1. For more information regarding this step, refer [here](collect_ir/spec/README.md).
-4. Collect the paths to all these compiled .ll / .o files in a single place using the scripts [spec](collect_ir/spec/get_ll_files_list.py) and [boost](collect_ir/boost/get_ll_files_list.py).
-5. Once this is done, we go to the seed_embedding folder in the main IR2Vec repository.
-6. Run the triplets.sh folder with the updated llvm version. Instructions to run the same are available [here](../IR2Vec/seed_embeddings/README.md).
-7. In this same file, we also have the instructions to the next step, i.e., generate the embeddings files. The relevant files are going to be [preprocess.py](../IR2Vec/seed_embeddings/OpenKE/preprocess.py) and [generate_embedding.py](../IR2Vec/seed_embeddings/OpenKE/generate_embedding.py)
-8. Once we have generated the embeddings files, we have to use the embeddings file and how many analogies are passing with it.
-   1. This shall be done as follows.
-   2. Go to [analogies.py](correctionNess/analogy/analogy.py) . Add the path to the embeddings file in this code. Run the code.
-   3. The aim of this exercise is to generate an embedding file that has better performance than the state-of-the-art so far.
-   4. For that, we play around with the hyperparameters in `generate_embedding.py` and create multiple embeddings files ( prefereably using `tmux` etc. and run them with `analogy.py` as mentioned in these previous steps )
-   5. Record your results.
-9. Once we are able to identify the relevant embedding files ( based on performance in `analogy.py` or some other parameter as decided, the next step is to update the `oracle` and get the `test_suite` working.)
-   1. Here, two files are of importance. `generate_llfiles.sh` and `generateOracle.sh`. Run both of these files with the appropriate version of `llvm`.
-   2. Modify `CMakeLists.txt` in the `test-suite` folder with the appropriate changes.
-   3. Similarly modify `sanity_check.sh.cmake` file with the appropriate paths for vocabulary, llvm version etc.
-10. Go to the `build` folder. and run `make verify-all`. This will run two commands `make verify-symbolic` and `make verify-floaware`. These should run perfectly.
-11. Update `test.yml` in github workflows.
-12. Install `pre-commit` in a fresh conda environment. To test locally, run `pre-commit` install, followed by `pre-commit run --all-files`.
+- Compile the IR2Vec binary. Instructions for the same are present [here](https://github.com/IITH-Compilers/IR2Vec/blob/main/README.md)
+
+- Generating .ll files for re-training.
+   - The git repo `IR2Vec-Version-Upgrade-Checks` has the required scripts to be run for this process.
+   - The repo is availabe [here](https://github.com/IITH-Compilers/IR2Vec-Version-Upgrade-Checks/)
+   - Our relevant scripts and files will be present in the folder `collect_ir`.
+   - We use the C++ Library Boost, and the CPU-SPEC source codes to generate training data.
+      - Download these source codes.
+   - Compile the relevant Boost `.c*` files with the relevant LLVM version.
+      - The folder has the script `get_boost_ll.py` for this purpose.
+   - CPU/SPEC .c++ files compilation with the relevant LLVM version.
+      - For detailed instructions on this step, refer [here](spec-compilation.md).
+- Collect the paths to all these compiled .ll / .o files in a single place using the scripts `collect_ir/spec/get_ll_files_list.py` and `collect_ir/boost/get_ll_files_list.py`.
+
+
+- Once we have compiled the list of all the `.ll` file paths, we go to the seed_embedding folder in the main IR2Vec repository. Here, our process will have involve the following tasks.
+   - Generating Training Triplets
+   - Preprocessing the data
+   - Training on the data and generating a final embeddings file.
+   - Using the embedding file to generate the test-oracle.
+   - Running the testing to verify the validity of the entire upgrade process.
+
+- Generating Training Triplets
+   - Run the `triplets.sh` bash file with relevant changes to update the llvm version. Instructions to run the same are available at `seed_embeddings/README.md`.
+
+- Preprocesing the data
+   - In this same README.md file, we also have the instructions to run this next step.
+   - The relevant file is present in the `openKE` folder, at `IR2Vec/seed_embeddings/OpenKE/preprocess.py`
+   - Once the file has been run, we should have an `preprocessed` folder. Inside this folder, we should have the relevant preprocessed data generated.
+   - Go ahead and create an empty `embeddings` folder here. This will be relevant for the next step.
+
+- Training
+- The next file to run is the `generate_embeddings_ray.py` file in the `openKE` folder.
+   - Use the `openKE.yaml` file to create the conda environment.
+   - This enviroment should have `Ray` and `tensorflow` installed.
+   - Modify the `_ray.py` file with relevant training hyperparameters.
+   - Run the file using the command `python3 generate_embeddings_ray.py`. This will run the training, generate the best embedding file and record the results.
+   - Once we have generated the embeddings files, we have to use the embeddings file to update the `oracle` and get the `test_suite` working.
+   - Copy the best embedding file into `seedEmbedding.txt` and move it to the `vocabulary` folder. Remove any prior files present there.
+
+- Generate Test Oracle
+   - For this, we now move to the `src` folder. This folder contains the `test-suite` folder as well.
+   - Here, two scripts are of importance. `generate_llfiles.sh` and `generateOracle.sh`. Run both of these files with the appropriate version of `llvm`.
+      - Modify `CMakeLists.txt` in the `test-suite` folder with the appropriate changes.
+      - Similarly modify `sanity_check.sh.cmake` file with the appropriate paths for vocabulary, llvm version etc.
+
+- Verification
+   - Go to the `build` folder. Regenerate the contents using the CMAKE call from the build process
+   - Run `make check`. This should compile successfully.
+
+- Pushing commits
+   - Update `test.yml` in github workflows.
+   - Install `pre-commit` in a fresh conda environment. 
+   - To test locally, run `pre-commit` install, followed by `pre-commit run --all-files`.
+
+Once all this is done, you should be able to push the commits without any test failures.
