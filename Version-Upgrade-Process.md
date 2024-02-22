@@ -12,7 +12,7 @@ Following guide details out the steps followed in the upgrade process for IR2Vec
    - Compile the relevant Boost `.c*` files with the relevant LLVM version.
       - The folder has the script `get_boost_ll.py` for this purpose.
    - CPU/SPEC .c++ files compilation with the relevant LLVM version.
-      - For detailed instructions on this step, refer [here](spec-compilation.md).
+      - For detailed instructions on this step, refer [here](https://github.com/nishant-sachdeva/IR2Vec/wiki/spec-compilation).
 - Collect the paths to all these compiled .ll / .o files in a single place using the scripts `collect_ir/spec/get_ll_files_list.py` and `collect_ir/boost/get_ll_files_list.py`.
 
 
