@@ -1,8 +1,9 @@
 Following guide details out the steps followed in the upgrade process for IR2Vec.
 
-- Compile the IR2Vec binary. Instructions for the same are present [here](https://github.com/IITH-Compilers/IR2Vec/blob/main/README.md)
+# Compile the IR2Vec binary
+   - Instructions for the same are present [here](https://github.com/IITH-Compilers/IR2Vec/blob/main/README.md)
 
-- Generating .ll files for re-training.
+# Generating .ll files for re-training.
    - The git repo `IR2Vec-Version-Upgrade-Checks` has the required scripts to be run for this process.
    - The repo is availabe [here](https://github.com/IITH-Compilers/IR2Vec-Version-Upgrade-Checks/)
    - Our relevant scripts and files will be present in the folder `collect_ir`.
@@ -22,16 +23,16 @@ Following guide details out the steps followed in the upgrade process for IR2Vec
    - Using the embedding file to generate the test-oracle.
    - Running the testing to verify the validity of the entire upgrade process.
 
-- Generating Training Triplets
+# Generating Training Triplets
    - Run the `triplets.sh` bash file with relevant changes to update the llvm version. Instructions to run the same are available at `seed_embeddings/README.md`.
 
-- Preprocesing the data
+# Preprocesing the data
    - In this same README.md file, we also have the instructions to run this next step.
    - The relevant file is present in the `openKE` folder, at `IR2Vec/seed_embeddings/OpenKE/preprocess.py`
    - Once the file has been run, we should have an `preprocessed` folder. Inside this folder, we should have the relevant preprocessed data generated.
    - Go ahead and create an empty `embeddings` folder here. This will be relevant for the next step.
 
-- Training
+# Training
 - The next file to run is the `generate_embeddings_ray.py` file in the `openKE` folder.
    - Use the `openKE.yaml` file to create the conda environment.
    - This enviroment should have `Ray` and `tensorflow` installed.
@@ -40,17 +41,17 @@ Following guide details out the steps followed in the upgrade process for IR2Vec
    - Once we have generated the embeddings files, we have to use the embeddings file to update the `oracle` and get the `test_suite` working.
    - Copy the best embedding file into `seedEmbedding.txt` and move it to the `vocabulary` folder. Remove any prior files present there.
 
-- Generate Test Oracle
+# Generate Test Oracle
    - For this, we now move to the `src` folder. This folder contains the `test-suite` folder as well.
    - Here, two scripts are of importance. `generate_llfiles.sh` and `generateOracle.sh`. Run both of these files with the appropriate version of `llvm`.
       - Modify `CMakeLists.txt` in the `test-suite` folder with the appropriate changes.
       - Similarly modify `sanity_check.sh.cmake` file with the appropriate paths for vocabulary, llvm version etc.
 
-- Verification
+# Verification
    - Go to the `build` folder. Regenerate the contents using the CMAKE call from the build process
    - Run `make check`. This should compile successfully.
 
-- Pushing commits
+# Pushing commits
    - Update `test.yml` in github workflows.
    - Install `pre-commit` in a fresh conda environment. 
    - To test locally, run `pre-commit` install, followed by `pre-commit run --all-files`.
