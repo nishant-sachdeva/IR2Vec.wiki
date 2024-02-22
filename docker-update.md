@@ -1,4 +1,4 @@
-# README.md
+# Instructions
 - Here, we lay out the instructions to update and generate a new Docker Image for the repository requirements.
 
 - IR2Vec maintains its own [manylinux2014-llvm](https://github.com/IITH-Compilers/manylinux2014-llvm) repository for the relevant Docker images to be used in the compilation and testing processes. Create a local clone for the same.
