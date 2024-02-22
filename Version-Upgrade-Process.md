@@ -3,7 +3,7 @@ Following guide details out the steps followed in the upgrade process for IR2Vec
 1. IR2Vec binary compile
 2. Boost .c++ files compilation with the relevant LLVM version.
 3. CPU/SPEC .c++ files compilation with the relevant LLVM version.
-   1. For more information regarding this step, refer [here](collect_ir/spec/README.md).
+   1. For more information regarding this step, refer [here](spec-compilation.md).
 4. Collect the paths to all these compiled .ll / .o files in a single place using the scripts [spec](collect_ir/spec/get_ll_files_list.py) and [boost](collect_ir/boost/get_ll_files_list.py).
 5. Once this is done, we go to the seed_embedding folder in the main IR2Vec repository.
 6. Run the triplets.sh folder with the updated llvm version. Instructions to run the same are available [here](../IR2Vec/seed_embeddings/README.md).
